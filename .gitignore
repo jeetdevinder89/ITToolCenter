@@ -25,6 +25,8 @@ expo-env.d.ts
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+pnpm-debug.*
+*.log
 
 # macOS
 .DS_Store
@@ -32,9 +34,19 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
 
 # typescript
 *.tsbuildinfo
+
+# tests and reports
+coverage/
+
+# editor/system
+Thumbs.db
+
+# Expo shared artifacts
+.expo-shared/
 
 # generated native folders
 /ios
