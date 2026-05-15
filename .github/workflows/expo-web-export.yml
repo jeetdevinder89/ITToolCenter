@@ -29,4 +29,4 @@ jobs:
         env:
           CI: true
           EXPO_NO_TELEMETRY: 1
-        run: npx expo export --platform web --non-interactive
+        run: npx expo export --platform web
