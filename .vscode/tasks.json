@@ -2,12 +2,25 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Start Expo Dev Server",
+			"label": "Build mobileapp",
 			"type": "shell",
 			"command": "npm",
 			"args": [
 				"run",
-				"start"
+				"build"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Dev mobileapp",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev",
+				"--",
+				"--host"
 			],
 			"isBackground": true,
 			"group": "build"

@@ -1,50 +1,50 @@
-# MindReset Mobile App
+# React + TypeScript + Vite
 
-MindReset is a faceless, high-impact mobile app concept focused on a global problem: stress overload, anxiety spikes, and poor sleep.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Problem It Solves
+Currently, two official plugins are available:
 
-Many people struggle with stress and low-quality sleep every day. MindReset provides a practical, fast toolkit to reduce mental overload in under 2 minutes.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## Current Features
+## Expanding the ESLint configuration
 
-- Home triage flow for quick action
-- Guided breathing session (4-4-6 cycle)
-- Thought journal for mental offloading
-- Sleep reset tips and night routine guidance
-- SOS grounding steps for panic moments
+If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
 
-## Tech Stack
+- Configure the top-level `parserOptions` property like this:
 
-- Expo SDK 53
-- React Native
-- TypeScript
-
-## Project Structure
-
-- App entry: `App.tsx`
-- Reusable UI: `src/components`
-- Feature screens: `src/screens`
-- Business logic hooks: `src/hooks`
-- Shared constants: `src/constants`
-- Data service layer: `src/services`
-- Shared types: `src/types`
-
-## Requirements
-
-- Node.js 18.18.0 or newer
-- npm 9+ recommended
-
-## Run
-
-```bash
-npm install
-npm run start
-npm run android
-npm run ios
-npm run web
+```js
+export default tseslint.config({
+  languageOptions: {
+    // other options...
+    parserOptions: {
+      project: ['./tsconfig.node.json', './tsconfig.app.json'],
+      tsconfigRootDir: import.meta.dirname,
+    },
+  },
+})
 ```
 
-## Compatibility Note
+- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
+- Optionally add `...tseslint.configs.stylisticTypeChecked`
+- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
 
-This project was adjusted to Expo SDK 53 so it runs on environments where system Node upgrades are restricted.
+```js
+// eslint.config.js
+import react from 'eslint-plugin-react'
+
+export default tseslint.config({
+  // Set the react version
+  settings: { react: { version: '18.3' } },
+  plugins: {
+    // Add the react plugin
+    react,
+  },
+  rules: {
+    // other rules...
+    // Enable its recommended rules
+    ...react.configs.recommended.rules,
+    ...react.configs['jsx-runtime'].rules,
+  },
+})
+```
